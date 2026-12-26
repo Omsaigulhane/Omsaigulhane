@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snake · Omsai Gulhane</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; color: #e5edff; background: #0b1222; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+    main { width: min(100%, 560px); }
+    .eyebrow { color: #36e1df; font: 12px ui-monospace, monospace; letter-spacing: .16em; }
+    h1 { margin: 8px 0; font-size: clamp(2rem, 6vw, 3rem); }
+    p { color: #aabbd6; line-height: 1.5; }
+    .panel { padding: 16px; border: 1px solid #344460; border-radius: 16px; background: #141d32; }
+    .score { display: flex; justify-content: space-between; gap: 10px; font: 14px ui-monospace, monospace; margin-bottom: 12px; }
+    canvas { display: block; width: 100%; aspect-ratio: 1; border-radius: 8px; background: #0b1222; touch-action: none; }
+    .controls { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    button { border: 1px solid #52688d; border-radius: 8px; padding: 10px 16px; background: #1c2941; color: #e5edff; font: inherit; cursor: pointer; }
+    button.primary { background: #36e1df; color: #0b1222; border-color: #36e1df; font-weight: 700; }
+    button:focus-visible { outline: 3px solid #a78bfa; outline-offset: 2px; }
+    .pad { display: grid; grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 40px); gap: 5px; margin: 12px auto 0; justify-content: center; }
+    .pad button { padding: 0; }
+    .up { grid-column: 2; } .left { grid-column: 1; grid-row: 2; }
+    .down { grid-column: 2; grid-row: 2; } .right { grid-column: 3; grid-row: 2; }
+    #status { min-height: 1.5em; margin: 10px 0 0; color: #bceeed; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">OMSAI / ENGINEERING CONSOLE</div>
+    <h1>Snake</h1>
+    <p>Collect the purple nodes. Use arrow keys, WASD, the direction buttons or swipe on the board.</p>
+    <section class="panel" aria-label="Snake game">
+      <div class="score"><span>Score <b id="score">0</b></span><span>Best <b id="best">0</b></span></div>
+      <canvas id="board" width="400" height="400" aria-label="Snake game board"></canvas>
+      <div class="controls">
+        <button class="primary" id="toggle">Start</button>
+        <button id="reset">Restart</button>
+      </div>
+      <div class="pad" aria-label="Direction controls">
+        <button class="up" data-dir="up" aria-label="Up">↑</button>
+        <button class="left" data-dir="left" aria-label="Left">←</button>
+        <button class="down" data-dir="down" aria-label="Down">↓</button>
+        <button class="right" data-dir="right" aria-label="Right">→</button>
+      </div>
+      <p id="status" role="status">Ready to play.</p>
+    </section>
+  </main>
+  <script>
+    const canvas = document.getElementById('board');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('score');
+    const bestEl = document.getElementById('best');
+    const toggle = document.getElementById('toggle');
+    const statusEl = document.getElementById('status');
+    const N = 20, cell = 20;
+    const dirs = { up: [0,-1], down: [0,1], left: [-1,0], right: [1,0] };
+    let snake, direction, queued, food, score, best = 0, state, timer;
+    try { best = Number(localStorage.getItem('omsai-snake-best')) || 0; } catch {}
+    function newFood() {
+      const free = [];
+      const occupied = new Set(snake.map(([x,y]) => y * N + x));
+      for (let i = 0; i < N * N; i++) {
+        if (!occupied.has(i)) free.push([i % N, Math.floor(i / N)]);
+      }
+      return free.length ? free[Math.floor(Math.random() * free.length)] : null;
+    }
+    function reset() {
+      clearTimeout(timer);
+      snake = [[8,10],[7,10],[6,10]];
+      direction = dirs.right;
+      queued = null;
+      score = 0;
+      state = 'ready';
+      food = newFood();
+      update();
+    }
+    function update() {
+      scoreEl.textContent = score;
+      bestEl.textContent = best;
+      toggle.textContent = state === 'running' ? 'Pause' : state === 'paused' ? 'Resume' : state === 'over' || state === 'won' ? 'Play again' : 'Start';
+      statusEl.textContent = {ready:'Ready to play.', running:'Game running.', paused:'Paused.', over:'Game over. Play again to retry.', won:'Board completed!'}[state];
+      draw();
+    }
+    function draw() {
+      ctx.fillStyle = '#0b1222';
+      ctx.fillRect(0,0,400,400);
+      ctx.strokeStyle = '#1c2941';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= N; i++) {
+        ctx.beginPath(); ctx.moveTo(i*cell+.5,0); ctx.lineTo(i*cell+.5,400); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0,i*cell+.5); ctx.lineTo(400,i*cell+.5); ctx.stroke();
+      }
+      if (food) {
+        ctx.fillStyle = '#a78bfa';
+        ctx.beginPath(); ctx.arc(food[0]*cell+10,food[1]*cell+10,7,0,Math.PI*2); ctx.fill();
+      }
+      snake.forEach(([x,y],i) => {
+        ctx.fillStyle = i === 0 ? '#7af7ef' : '#25b7bd';
+        ctx.fillRect(x*cell+2,y*cell+2,16,16);
+      });
+    }
+    function tick() {
+      if (state !== 'running') return;
+      if (queued) { direction = queued; queued = null; }
+      const head = [snake[0][0]+direction[0], snake[0][1]+direction[1]];
+      const eating = food && head[0] === food[0] && head[1] === food[1];
+      const body = eating ? snake : snake.slice(0,-1);
+      if (head[0] < 0 || head[1] < 0 || head[0] >= N || head[1] >= N ||
+          body.some(([x,y]) => x === head[0] && y === head[1])) {
+        state = 'over'; update(); return;
+      }
+      snake.unshift(head);
+      if (eating) {
+        score++;
+        if (score > best) {
+          best = score;
+          try { localStorage.setItem('omsai-snake-best', String(best)); } catch {}
+        }
+        food = newFood();
+        if (!food) state = 'won';
+      } else snake.pop();
+      update();
+      if (state === 'running') schedule();
+    }
+    function schedule() { timer = setTimeout(tick, Math.max(65, 175 - score * 3)); }
+    function toggleGame() {
+      if (state === 'running') {
+        clearTimeout(timer); state = 'paused';
+      } else {
+        if (state === 'over' || state === 'won') reset();
+        state = 'running'; schedule();
+      }
+      update();
+    }
+    function turn(name) {
+      if (state !== 'running' || queued) return;
+      const next = dirs[name];
+      if (next[0] !== -direction[0] || next[1] !== -direction[1]) queued = next;
+    }
+    toggle.addEventListener('click', toggleGame);
+    document.getElementById('reset').addEventListener('click', reset);
+    document.querySelectorAll('[data-dir]').forEach(b => b.addEventListener('click', () => turn(b.dataset.dir)));
+    const keys = {ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
+    document.addEventListener('keydown', e => {
+      const name = keys[e.key] || keys[e.key.toLowerCase()];
+      if (name && state === 'running') { e.preventDefault(); turn(name); }
+    });
+    let touch;
+    canvas.addEventListener('pointerdown', e => { touch = [e.clientX,e.clientY]; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointerup', e => {
+      if (!touch) return;
+      const dx = e.clientX-touch[0], dy = e.clientY-touch[1];
+      if (Math.max(Math.abs(dx),Math.abs(dy)) > 15) turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+      touch = null;
+    });
+    canvas.addEventListener('pointercancel', () => { touch = null; });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && state === 'running') toggleGame();
+    });
+    reset();
+  </script>
+</body>
+</html>

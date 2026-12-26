@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="310" viewBox="0 0 1000 310" role="img" aria-labelledby="title desc">
+  <title id="title">Omsai Gulhane — Backend and Cloud Engineering</title>
+  <desc id="desc">A dark engineering schematic with connected service nodes and a telemetry waveform.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1222"/><stop offset="1" stop-color="#141b36"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#36e1df"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" fill="none" stroke="#526787" stroke-opacity=".23" stroke-width="1"/></pattern>
+    <radialGradient id="glow"><stop stop-color="#44459b" stop-opacity=".45"/><stop offset="1" stop-color="#171d38" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="1" y="1" width="998" height="308" rx="17" fill="url(#bg)" stroke="#344460"/>
+  <rect x="2" y="2" width="996" height="306" rx="16" fill="url(#grid)"/>
+  <ellipse cx="789" cy="146" rx="208" ry="155" fill="url(#glow)"/>
+  <path d="M27 42H973 M27 268H973" stroke="#344460" stroke-width="1"/>
+  <g fill="#36e1df"><circle cx="30" cy="24" r="4"/><circle cx="44" cy="24" r="4" opacity=".6"/><circle cx="58" cy="24" r="4" opacity=".3"/></g>
+  <g font-family="monospace" font-size="11" letter-spacing="1.5" fill="#91a4c4">
+    <text x="78" y="28">ENGINEERING / PORTFOLIO</text><text x="970" y="28" text-anchor="end">SYSTEMS CONSOLE</text>
+  </g>
+  <path d="M31 77V231" stroke="url(#accent)" stroke-width="3"/>
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="51" y="100" font-size="14" letter-spacing="3" font-weight="600" fill="#36e1df">HELLO, I’M</text>
+    <text x="48" y="161" font-size="58" font-weight="700" letter-spacing="-2" fill="#f1f5ff">Omsai Gulhane</text>
+    <text x="51" y="198" font-size="22" font-weight="500" fill="#c0cbea">Backend · DevOps · Cloud</text>
+  </g>
+  <g font-family="monospace" font-size="12" fill="#9eafd0">
+    <text x="51" y="229">Java / Linux / Infrastructure</text>
+    <text x="29" y="290">PUNE, INDIA</text><text x="970" y="290" text-anchor="end">B.TECH ENTC · CLASS OF 2027</text>
+  </g>
+  <g fill="none" stroke="#52688d" stroke-width="1.5">
+    <path d="M667 145H704L723 126H749 M829 126H855L874 107H918"/>
+    <path d="M789 95V72H853 M789 155V191H850L869 210H920"/>
+    <path d="M749 144H710L690 164H663 M829 144H849L867 162H935"/>
+    <circle cx="789" cy="130" r="54" stroke-dasharray="3 6" opacity=".8"/>
+  </g>
+  <g fill="#14253c" stroke="#36e1df" stroke-width="1.5">
+    <rect x="746" y="101" width="86" height="57" rx="8"/>
+    <rect x="641" y="133" width="39" height="24" rx="4"/>
+    <rect x="904" y="94" width="44" height="25" rx="4"/>
+  </g>
+  <g font-family="monospace" font-size="11" text-anchor="middle" fill="#bceeed">
+    <text x="789" y="124">SERVICE</text><text x="789" y="142" fill="#a78bfa">API</text>
+    <text x="660" y="149">IN</text><text x="926" y="110">OUT</text>
+  </g>
+  <g fill="#a78bfa"><circle cx="853" cy="72" r="3"/><circle cx="935" cy="162" r="3"/><circle cx="920" cy="210" r="3"/></g>
+  <g stroke="#36e1df" stroke-width="1.5" fill="none">
+    <path d="M655 235H946" opacity=".3"/><path d="M655 235H708L716 229L724 241L734 218L746 246L757 232L771 235H810L818 229L826 240L836 221L847 245L860 235H946"/>
+  </g>
+  <text x="655" y="257" font-family="monospace" font-size="10" letter-spacing="1" fill="#91a4c4">TELEMETRY</text>
+</svg>
