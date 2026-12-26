@@ -49,7 +49,7 @@ I'm Omsai, a B.Tech ENTC student graduating in 2027 in Pune, India, with a minor
 
 - **4× hackathon winner**
 - **97% · Top 2%** in NPTEL Programming in Java, IIT Kharagpur
-- **400+** LeetCode problems solved
+- **500+** LeetCode problems solved
 
 ## Connect
 
