@@ -53,7 +53,7 @@ I'm Omsai, a B.Tech ENTC student graduating in 2027 in Pune, India, with a minor
 
 ## Connect
 
-[GitHub](https://github.com/Omsaigulhane) · [LeetCode](https://leetcode.com/u/omsai_gulhane/) · [All repositories](https://github.com/Omsaigulhane?tab=repositories)
+[GitHub](https://github.com/Omsaigulhane) · [LinkedIn](https://linkedin.com/in/omsai-gulhane) · [LeetCode](https://leetcode.com/u/omsai_gulhane/) · [All repositories](https://github.com/Omsaigulhane?tab=repositories)
 
 ## Contribution snake
 
